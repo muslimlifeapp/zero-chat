@@ -55,7 +55,7 @@ dialog #ok{background:var(--ac);color:var(--acx)}
 #facts{font-size:14px;max-height:30vh;overflow:auto;white-space:pre-wrap}
 #log::-webkit-scrollbar{display:none}
 .mc{align-self:stretch;border-radius:20px;padding:12px 16px;font-size:15px;line-height:1.6;animation:in .5s}.mt{font-size:12px;color:var(--mu);letter-spacing:.5px;margin-bottom:2px}.mf{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:var(--mu)}.mf button{background:var(--ac);color:var(--acx);border:0;border-radius:14px;padding:5px 14px;font:inherit;cursor:pointer}
-.ca{display:flex;gap:8px;flex-wrap:wrap;margin:-2px 0 8px}.ca button,.gi{background:var(--code);color:var(--tx);border:0;border-radius:12px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}.gimg{width:100%;max-width:340px;border-radius:16px;display:block;margin:6px 0}#pv{position:fixed;inset:0;z-index:99;background:var(--bg1);display:flex;flex-direction:column}#pv iframe{flex:1;border:0;width:100%;background:#fff}.pvh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:13px;color:var(--mu)}.pvh button{background:var(--code);color:var(--tx);border:0;border-radius:12px;padding:7px 14px;font:inherit}#pp{font-size:11px;padding:3px 9px;border-radius:10px;background:var(--code);color:var(--mu)}dialog select{width:100%;background:var(--code);color:var(--tx);border:0;border-radius:12px;padding:10px;font:inherit}
+.ca{display:flex;gap:8px;flex-wrap:wrap;margin:-2px 0 8px}.ca button,.gi{background:var(--code);color:var(--tx);border:0;border-radius:12px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}.gimg{width:100%;max-width:340px;border-radius:16px;display:block;margin:6px 0}#pv{position:fixed;inset:0;z-index:99;background:var(--bg1);display:flex;flex-direction:column}#pv iframe{flex:1;border:0;width:100%;background:#fff}.pvh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:13px;color:var(--mu)}.pvh button{background:var(--code);color:var(--tx);border:0;border-radius:12px;padding:7px 14px;font:inherit}#cn{position:fixed;inset:0;z-index:120;background:rgba(120,120,128,.35);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);display:flex;align-items:center;justify-content:center;padding:20px}.cnb{background:var(--glass2);border:1px solid var(--bd);border-radius:24px;padding:22px;max-width:380px;box-shadow:var(--sh);font-size:15px;line-height:1.7}.cnb h2{margin:0 0 8px;font-size:28px;text-align:center}.cnb button{width:100%;background:var(--ac);color:var(--acx);border:0;border-radius:14px;padding:12px;font:inherit;cursor:pointer}#pp{font-size:11px;padding:3px 9px;border-radius:10px;background:var(--code);color:var(--mu)}dialog select{width:100%;background:var(--code);color:var(--tx);border:0;border-radius:12px;padding:10px;font:inherit}
 </style>
 </head>
 <body>
@@ -68,7 +68,7 @@ dialog #ok{background:var(--ac);color:var(--acx)}
 <p>الشخصية</p><select id="pers"><option value="">الصاحب الخفيف (الافتراضي)</option><option value="future">آدم بعد 10 سنين</option></select>
 <p>اسم المساعد</p><input type="text" id="nmin">
 <p><label><input type="checkbox" id="plain"> اكتب الاسم عادي (ZERO) لو الخط بيبوظ</label></p>
-<p style="font-size:12px;color:var(--mu)">خصوصية: محادثاتك بتتبعت لخدمة ذكاء اصطناعي تانية (مجهولة بس مش خاصة). متكتبش بيانات شخصية: اسم كامل، عنوان، مدرسة، أرقام، باسوردات.</p><p>اللي فاكره عنك</p><div id="facts"></div>
+<p style="font-size:12px;color:var(--mu)">خصوصية: محادثاتك بتتبعت لخدمة ذكاء اصطناعي تانية (مجهولة بس مش خاصة). متكتبش بيانات شخصية: اسم كامل، عنوان، مدرسة، أرقام، باسوردات.</p><p><label><input type="checkbox" id="mem"> ابعت الذاكرة المحفوظة (اللي زيرو فاكرها عنك) مع كل رسالة للخدمة الخارجية، عشان يفتكر. لو مقفول، الذاكرة تفضل على موبايلك بس ومش بتتبعت.</label></p><p>اللي فاكره عنك</p><div id="facts"></div>
 <p></p>
 <button id="clr">امسح المحادثة</button> <button id="clf">امسح الذاكرة</button> <button id="ok">تمام</button>
 </dialog>
@@ -97,16 +97,19 @@ const FUT=`الشخصية دلوقتي: انت آدم نفسه بعد 10 سني�
 const FEY=`وضع فاينمان شغال: انت طفل فضولي عمره 8 سنين وآدم هيشرحلك درس أو فكرة من دراسته . اسأل سؤال ساذج واحد بس في كل رد، من غير ما تديله الإجابة ولا تصحح بنفسك، لحد ما الثغرات في فهمه تظهر. خليك لطيف وفضولي. لما يقول "قيمني" أو "خلاص" أو "كفاية": طلّع تقييم لفهمه من 10، نقط القوة، والثغرات اللي ظهرت بلطف. في الدين متقولش حكم من عندك، ولو مش متأكد من حاجة قول "مش متأكد".`;
 const FEY_ON=/وضع فاينمان|فاينمان|هشرحلك|خليني اشرحلك|^\s*اشرحلي\s*$/;const FEY_OFF=/قيمني|قيّمني|خلاص|كفاية|وقف الوضع/;
 function badge(){const p=document.getElementById("pp");if(!p)return;const t=st.fey?"وضع فاينمان":(st.persona==="future"?"آدم بعد 10 سنين":"");p.textContent=t;p.style.display=t?"":"none"}
+const GREET=["أهلاً يا آدم 👋 زيرو جاهز. إيه اللي هنبنيه النهاردة؟","صباح الفل. قولي فكرة في دماغك وأنا أبدأ معاك.","يلا نشتغل. مهمة النهاردة فوق، ولو عندك حاجة تانية قولي.","وحشتني يا هندسة 😄 عايز نكتب كود ولا نذاكر ولا نفكر في فكرة؟","جاهز. اطلب كود أو تطبيق أو لعبة أو صورة، وأنا معاك."];
 async function opener(){
-  if(busy||st.open===today()||day().n>=95)return;busy=true;$("send").disabled=true;
-  const note=sys("");note.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
-  try{
-    const msgs=[{role:"system",content:SYS()+"\nافتح المحادثة انت الأول بجملة ترحيب خفيفة، وبعدين 3 حاجات مختصرة جداً: (1) فكرة واحدة لليوم تخص مشاريعه، (2) حاجة واحدة من مشاريعه أو من الذاكرة ممكن يكون نسيها أو تستاهل المتابعة (لو مفيش ذاكرة كفاية قول حاجة من مشاريعه نفسها من غير ما تألف أحداث)، (3) سؤال واحد بس. من غير عناوين، 4 أسطر بالكتير."},{role:"user",content:"(آدم فتح الصفحة)"}];
-    const m=await call(msgs);let reply=(m.content||"").trim();{const h=reply.slice(0,14),k=reply.indexOf(h,14);if(k>0)reply=reply.slice(0,k).trim()}note.remove();
-    if(reply){st.open=today();st.openText=reply.slice(0,300);SV("set",st);hist.push({role:"assistant",content:reply});SV("hist",hist);document.getElementById("hero")?.remove();await typeOut(reply)}
-  }catch(e){note.remove()}
-  busy=false;$("send").disabled=false;
+  if(busy||st.open===today())return;
+  st.open=today();SV("set",st);document.getElementById("hero")?.remove();
+  await typeOut(GREET[Math.floor(Math.random()*GREET.length)]);
 }
+function consent(){
+  const o=document.createElement("div");o.id="cn";
+  o.innerHTML='<div class="cnb"><h2></h2><p>قبل ما نبدأ، معلومة مهمة:</p><p>رسايلك بتتبعت لخدمة ذكاء اصطناعي تانية اسمها <b>Pollinations</b> عشان تتردّ عليك. الإرسال مجهول (من غير حساب)، بس <b>مش خاص</b>. متكتبش بياناتك الشخصية (اسم كامل، عنوان، مدرسة، أرقام، باسوردات).</p><p>مفيش حاجة بتتبعت قبل ما تدوس الزرار وتبعت رسالة بنفسك. ذاكرتك على موبايلك بس، ومش بتتبعت إلا لو فعّلت ده من الإعدادات.</p><button id="cnok">فهمت، يلا نبدأ</button></div>';
+  o.querySelector("h2").textContent=nameNow();document.body.appendChild(o);
+  $("cnok").onclick=()=>{st.ok=true;SV("set",st);o.remove();opener()};
+}
+function start(){if(!st.ok)consent();else opener()}
 function graw(){let g=LS("grow");if(!g||!g.t0){g={t0:Date.now(),n:(g&&g.n)||0};SV("grow",g)}return g}
 function growth(){const g=graw();const d=Math.floor((Date.now()-g.t0)/864e5)+1;return{d,n:g.n,lv:1+Math.floor(g.n/25)}}
 const SYS=()=>{const g=growth();return `انت ${nameNow()} (بيتنطق "زيرو")، صاحب آدم ومساعده الذكي الشخصي، منتج بتاعه هو، وبتكبر معاه. النهاردة هو اليوم ${g.d} ليكم مع بعض، وعدد رسايله ${g.n}.
@@ -127,10 +130,10 @@ APK: انت صفحة شات وماتقدرش تبني ملف APK. لو طلب AP
 3) متقترحش ومتكتبش حاجة عن الموسيقى أو الأغاني.
 4) لو آدم قالك معلومة عن نفسه تستاهل تتحفظ استخدم الأداة remember.
 ${missionLine()}
-${st.fey?FEY+"\n":""}${st.openText?"افتتاحيتك النهاردة لآدم كانت: "+st.openText+"\n":""}الذاكرة عن آدم: ${facts.length?facts.join(" | "):"لسه مفيش"}`};
+${st.fey?FEY+"\n":""}الذاكرة عن آدم: ${st.mem?(facts.length?facts.join(" | "):"لسه مفيش"):"مقفولة (مش مبعوتة)"}`};
 // Future OAuth connectors plug in here: {schema:{type:"function",function:{name,description,parameters}}, run:async(args)=>string}. None in v1.
 const CONNECTORS=[];
-const TOOLS=[...[{type:"function",function:{name:"remember",description:"احفظ معلومة دائمة عن آدم (اسم، اهتمام، تفضيل، مشروع)",parameters:{type:"object",properties:{fact:{type:"string"}},required:["fact"]}}},
+const TOOLS_ALL=[...[{type:"function",function:{name:"remember",description:"احفظ معلومة دائمة عن آدم (اسم، اهتمام، تفضيل، مشروع)",parameters:{type:"object",properties:{fact:{type:"string"}},required:["fact"]}}},
 {type:"function",function:{name:"web_search",description:"دوّر في ويكيبيديا على معلومة عامة",parameters:{type:"object",properties:{query:{type:"string"}},required:["query"]}}}],...CONNECTORS.map(c=>c.schema)];
 const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 function inl(t){return esc(t).replace(/\[\[صورة:\s*([^\]]+?)\]\]/g,(m,p)=>'<button class="gi" data-p="'+encodeURIComponent(p.trim().replace(/&amp;|&lt;|&gt;|&quot;/g," "))+'">🎨 اعمل الصورة (بتتحمل لما تدوس)</button>').replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/(^|[\s(])\*([^*\n]+)\*/g,"$1<i>$2</i>").replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')}
@@ -163,6 +166,7 @@ async function typeOut(t){
 }
 function sys(t){const d=document.createElement("div");d.className="s";d.textContent=t;$("log").appendChild(d);$("log").scrollTop=1e9;return d}
 function render(){$("log").innerHTML="";$("log").appendChild(missionCard());if(!hist.length){const h=document.createElement("div");h.id="hero";h.innerHTML="<b></b><span>اسألني أي حاجة</span>";h.firstChild.textContent=nameNow();$("log").appendChild(h)}hist.forEach(m=>{if(m.role==="user")add("u",m.content);else if(m.role==="assistant"&&m.content)add("a",m.content)});paintHead()}
+const TOOLS=()=>st.mem?TOOLS_ALL:TOOLS_ALL.filter(t=>t.function.name!=="remember");
 async function wiki(q){
   const out=[];
   for(const lang of /[\u0600-\u06FF]/.test(q)?["ar","en"]:["en","ar"]){
@@ -190,7 +194,7 @@ async function call(msgs,tools){
 }
 const RELIG=/حكم|حلال|حرام|فتو|يجوز|شرعا|شرعاً|ينفع في الدين|halal|haram|fatwa/i;
 async function go(text){
-  if(busy||!text.trim())return;busy=true;$("send").disabled=true;
+  if(busy||!st.ok||!text.trim())return;busy=true;$("send").disabled=true;
   document.getElementById("hero")?.remove();{const g=graw();g.n++;SV("grow",g)}if(FEY_ON.test(text)&&!st.fey){st.fey=true;SV("set",st);badge()}else if(st.fey&&FEY_OFF.test(text)){st.feyEnd=true;SV("set",st)}add("u",text);hist.push({role:"user",content:text});
   let extra="";
   if(/^(دوّر|دور|ابحث|search)\b/i.test(text.trim())){const d=sys("بدوّر...");extra=await wiki(text.replace(/^(دوّر|دور|ابحث|search)\s*(على|عن|في)?/i,"").trim());d.remove();}
@@ -201,7 +205,7 @@ async function go(text){
   const base=[{role:"system",content:sysMsg},...trim(hist,budget)];
   const note=sys("");note.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
   try{
-    let m=await call(base,TOOLS);
+    let m=await call(base,TOOLS());
     for(let i=0;i<2&&m.tool_calls&&m.tool_calls.length;i++){
       const msgs=base.slice();msgs.push(m);let needSecond=false;
       for(const tc of m.tool_calls){
@@ -213,7 +217,7 @@ async function go(text){
         msgs.push({role:"tool",tool_call_id:tc.id,content:res});
       }
       if(!needSecond&&m.content)break;
-      note.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';m=await call(msgs,i===0?TOOLS:undefined);
+      note.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';m=await call(msgs,i===0?TOOLS():undefined);
       base.splice(0,base.length,...msgs);
     }
     note.remove();
@@ -230,12 +234,12 @@ $("send").onclick=()=>{const v=$("in").value;$("in").value="";$("in").style.heig
 $("in").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!/Mobi|Android/i.test(navigator.userAgent)){e.preventDefault();$("send").click()}});
 $("in").addEventListener("input",e=>{e.target.style.height="auto";e.target.style.height=Math.min(140,e.target.scrollHeight)+"px"});
 function showFacts(){$("facts").textContent=facts.length?"• "+facts.join("\n• "):"لسه مفيش حاجة"}
-$("setb").onclick=()=>{$("pers").value=st.persona||"";$("nmin").value=st.name||CFG.NAME;$("plain").checked=!!st.plain;showFacts();$("dlg").showModal()};
-$("ok").onclick=()=>{st.persona=$("pers").value||undefined;const nv=$("nmin").value.trim();st.name=(nv&&nv!==CFG.NAME)?nv:undefined;st.plain=$("plain").checked;SV("set",st);$("dlg").close();render();badge()};
+$("setb").onclick=()=>{$("pers").value=st.persona||"";$("nmin").value=st.name||CFG.NAME;$("plain").checked=!!st.plain;$("mem").checked=!!st.mem;showFacts();$("dlg").showModal()};
+$("ok").onclick=()=>{st.persona=$("pers").value||undefined;const nv=$("nmin").value.trim();st.name=(nv&&nv!==CFG.NAME)?nv:undefined;st.plain=$("plain").checked;st.mem=$("mem").checked;SV("set",st);$("dlg").close();render();badge()};
 $("clr").onclick=()=>{hist=[];SV("hist",hist);$("dlg").close();render()};
 $("clf").onclick=()=>{facts=[];SV("facts",facts);showFacts()};
 if(new URLSearchParams(location.search).get("plain")==="1"){st.plain=true}
-render();badge();opener();
+render();badge();start();
 </script>
 </body>
 </html>
