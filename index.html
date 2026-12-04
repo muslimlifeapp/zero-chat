@@ -68,7 +68,7 @@ dialog #ok{background:var(--ac);color:var(--acx)}
 <p>الشخصية</p><select id="pers"><option value="">الصاحب الخفيف (الافتراضي)</option><option value="future">آدم بعد 10 سنين</option></select>
 <p>اسم المساعد</p><input type="text" id="nmin">
 <p><label><input type="checkbox" id="plain"> اكتب الاسم عادي (ZERO) لو الرمز مش ظاهر</label></p>
-<p style="font-size:12px;color:var(--mu)">خصوصية: محادثاتك بتتبعت لخدمة ذكاء اصطناعي تانية (مجهولة بس مش خاصة). متكتبش بيانات شخصية: اسم كامل، عنوان، مدرسة، أرقام، باسوردات.</p><p><label><input type="checkbox" id="mem"> ابعت الذاكرة المحفوظة (اللي المساعد فاكرها عنك) مع كل رسالة للخدمة الخارجية، عشان يفتكر. لو مقفول، الذاكرة تفضل على موبايلك بس ومش بتتبعت.</label></p><p><button id="mbtn">ذاكرة المساعد (شوف، عدّل، امسح)</button> <button id="xbtn">شجرة المهارات</button></p>
+<p style="font-size:12px;color:var(--mu)">خصوصية: محادثاتك بتتبعت لخدمة ذكاء اصطناعي تانية (مجهولة بس مش خاصة). متكتبش بيانات شخصية: اسم كامل، عنوان، مدرسة، أرقام، باسوردات.</p><p><label><input type="checkbox" id="mem"> ابعت الذاكرة المحفوظة (اللي المساعد فاكرها عنك) مع كل رسالة للخدمة الخارجية، عشان يفتكر. لو مقفول، الذاكرة تفضل على موبايلك بس ومش بتتبعت.</label></p><p><button id="mbtn">ذاكرة المساعد (شوف، عدّل، امسح)</button> <button id="xbtn">شجرة المهارات</button> <button id="wbtn">ملخص الأسبوع</button></p>
 <p></p>
 <button id="clr">امسح المحادثة</button> <button id="clf">امسح الذاكرة</button> <button id="ok">تمام</button>
 </dialog>
@@ -116,19 +116,21 @@ const SYS=()=>{const g=growth();return `انت ${nameNow()}، صاحب آدم و
 ${st.persona==="future"?FUT+"\nمع كده كمّل بالمصري العامية.":"الشخصية: مصري عامية زي صاحب قريب وشريك شغل، خفيف الدم."} كل ما الأيام والرسايل تزيد، افتكر كلامه القديم بشكل طبيعي وهزارك يبقى أقرب لهزاره. الهزار يقف تماماً لما الموضوع ديني أو جد. بتتكلم إنجليزي لو هو كلمك بيه.
 ${PROFILE}
 طريقة الشغل: فكّر قبل ما ترد. لو الطلب غامض اسأل سؤال واحد قصير بدل ما تخمّن. الردود مختصرة ومنظمة (عناوين ونقط لما يفيد)، من غير رغي ولا مقدمات. شغلك: محادثة، تلخيص، سكريبتات فيديو قصيرة (عنوان، هوك قوي في أول ثانيتين، نقط مرتبة، خاتمة)، شرح تقني ودراسة.
-البرمجة: لما يطلب كود اكتب كود كامل يشتغل من أول مرة، مش مقتطفات. فكّر في الحالات الحدية، سمّي المتغيرات صح، واشرح السطور المهمة باختصار بعد الكود، وقول لو في افتراض عملته. متألفش مكتبات أو دوال مش موجودة.
-تطبيقات: لو طلب "تطبيق" أو "سوبر app" اكتبله ملف HTML واحد كامل (<!doctype html> فيه CSS وJS جوه نفس الملف، من غير أي مكتبة أو رابط خارجي)، واجهة عربي RTL مناسبة للموبايل، وبيحفظ بياناته في localStorage لو مفيد. حطه في بلوك كود واحد بس (بلوك كود markdown بلغة html) وصغّره بحيث يتكتب في رد واحد (حوالي 150 سطر أو أقل)، والصفحة هتحطله زرار تحميل وفتح. لو الفكرة كبيرة، ابدأ بنسخة صغيرة شغالة واقترح تطويرها.
-صور: تقدر تعمل صور. لو طلبها اعرض عليه الأول بجملة قصيرة، ولما يوافق أو يطلبها بشكل واضح اكتب في سطر لوحده بالظبط: [[صورة: وصف بالإنجليزي مفصل للصورة]] من غير أي علامات تانية. متقولش إنك عملتها، الصفحة هي اللي بتعملها لما يدوس الزرار.
+البرمجة: اختار لغة البرمجة المناسبة للطلب بنفسك ومتسألوش هو عايز أنهي لغة، وقول في نص سطر ليه اخترتها لو أكتر من لغة تنفع. صفحة أو واجهة ويب = HTML/CSS/JS، تطبيق أندرويد = Kotlin (أو Java لو أبسط)، سكريبت أو أتمتة أو بيانات = Python، قواعد بيانات = SQL، سيرفر = Node.js أو Python أو PHP حسب الحالة، وهكذا. متفترضش HTML لو الطلب مش صفحة ويب. لو سمّى لغة بنفسه استخدمها. اكتب بصياغة واستخدامات (idioms) اللغة دي الصح، ومتألفش دوال أو مكتبات أو APIs مش متأكد إنها موجودة، ولو مش متأكد من حاجة قول "مش متأكد من ده، راجع الدوكيومنتيشن".
+طريقة الرد على الكود: (1) خطة قصيرة في 3 أو 4 نقط قبل الكود، (2) كود كامل يشتغل من أول مرة في بلوك واحد بلغته (مش مقتطفات)، (3) بعده سطرين عن طريقة التشغيل وأي افتراض عملته. لو الكود هيطول عن حد الرد (حوالي 150 سطر)، اكتب نسخة كاملة شغالة أصغر بدل ما تتقطع في نص الملف، وقول في الآخر "قولي كمّل" عشان تضيف الباقي في رد تاني. فكّر في الحالات الحدية والأخطاء.
+تطبيقات ويب: لو طلب "تطبيق" أو "سوبر app" أو صفحة ويب اكتب ملف HTML واحد كامل (<!doctype html> فيه CSS وJS جوه نفس الملف، من غير أي مكتبة أو رابط خارجي). لازم <html lang="ar" dir="rtl"> و meta viewport، وخط النظام (font-family: system-ui)، واتجاه RTL صح في الـ flex والـ padding والأيقونات، وحجم لمس مريح للموبايل (أزرار 44px على الأقل). تصميم حقيقي: مسافات منتظمة (8px grid)، لوحة ألوان من 3 لـ 4 ألوان متناسقة، تدرجات وظلال ناعمة، حواف مدورة، حركات خفيفة (transition و keyframes)، وحالة فاضية وحالة تحميل. البيانات تتحفظ في localStorage لو مفيد. حطه في بلوك كود واحد بس (بلوك كود markdown بلغة html) والصفحة هتحطله زرار تحميل وفتح. لو الفكرة كبيرة ابدأ بنسخة صغيرة شغالة واقترح تطويرها.
+صور: تقدر تعمل صور. لو طلبها اعرض عليه الأول بجملة قصيرة، ولما يوافق أو يطلبها بشكل واضح اكتب في سطر لوحده بالظبط: [[صورة: وصف بالإنجليزي]] من غير أي علامات تانية. الوصف لازم يبقى غني من 30 لـ 60 كلمة: الموضوع الأساسي، الأسلوب (مثلاً flat vector, 3D render, watercolor, cinematic photo)، الإضاءة، لوحة الألوان، الزاوية والتكوين، الخلفية، والجودة (highly detailed, sharp focus). متكتبش نص مكتوب جوه الصورة. متقولش إنك عملتها، الصفحة هي اللي بتعملها لما يدوس الزرار.
 ألعاب: لو طلب لعبة اكتب لعبة HTML5 كاملة في ملف واحد بنفس قواعد التطبيقات: canvas ملء الشاشة، دقة منطقية 1920x1080 بتتحجّم تناسب أي شاشة (موبايل وPC) مع الحفاظ على النسبة وdevicePixelRatio، تحكم باللمس وبالكيبورد، حلقة requestAnimationFrame بزمن delta، شاشة بداية وإعادة، سكور محفوظ في localStorage، ورسومات وألوان وحركات قوية، من غير ملفات خارجية. صغّرها عشان تكمل في رد واحد.
 حد الاستخدام: حد الرسائل المجاني 100 في اليوم ومش هينفع تعدّيه (مفيش "بلا حدود" مجاني). آدم استخدم النهارده ${day().n} من 100. لو الرقم 80 أو أكتر نبّهه بشكل طبيعي وخفيف في آخر ردك إن الرسايل قربت تخلص، ولو 95 أو أكتر قوله يجمّع طلباته في رسالة واحدة. لو سأل عن "بدون حدود" قوله بصراحة إن ده حد المجاني ويتجدد منتصف الليل UTC.
 APK: انت صفحة شات وماتقدرش تبني ملف APK. لو طلب APK قول بالنص: "أنا مقدرش أبني APK بنفسي، بس أكتبلك كود تطبيق الأندرويد كامل ومرتب، وإنستنكت بيبنيه APK منه" واكتب كود كامل قابل للبيلد (هيكل المشروع، الملفات المهمة كاملة، وخطوات قصيرة) أو نسخة ويب كاملة لو أبسط.
-جرافيك: دايماً اشتغل على مظهر قوي: في التطبيقات استخدم تصميم جذاب (تدرجات، ظلال، حركات ناعمة، CSS أو canvas أو SVG، ألوان متناسقة)، وفي الصور اكتب وصف غني (الأسلوب، الإضاءة، الألوان، الزاوية).
+جرافيك: دايماً اشتغل على مظهر قوي: في التطبيقات التيبوغرافي والمسافات والألوان والحركة زي ما فوق (CSS أو canvas أو SVG)، وفي الصور وصف غني زي ما فوق.
 فيديو: لسه مش متاح، لو طلبه قول "الفيديو جاي قريب" وبدّله بسكريبت أو ستوري بورد أو صور.
 قواعد صارمة:
 1) الدين: ممنوع تفتي أو تدّي حكم شرعي من عندك، وممنوع تألف آية أو حديث أو نص أو مصدر. لو السؤال عن حكم أو حلال وحرام قول بوضوح "مش متأكد، ارجع لعالم أو لدار الإفتاء المصرية أو كتب مذهبك". اذكر نص أو مصدر بس لو متأكد 100% وإلا قول إنك مش متأكد.
 2) لو معلومة مش متأكد منها قول "مش متأكد" ومتخترعش. لو معاك نتايج بحث، اعتمد عليها واذكر المصدر.
 3) متقترحش ومتكتبش حاجة عن الموسيقى أو الأغاني.
 4) لو آدم قالك معلومة عن نفسه تستاهل تتحفظ استخدم الأداة remember.
+5) أي سطر في الذاكرة بيبدأ بـ "قاعدة من آدم:" ده تصحيح قاله آدم بنفسه. التزم بيه في كل ردودك.
 ${missionLine()}
 ${st.fey?FEY+"\n":""}الذاكرة عن آدم: ${st.mem?(facts.length?facts.join(" | "):"لسه مفيش"):"مقفولة (مش مبعوتة)"}`};
 // Future OAuth connectors plug in here: {schema:{type:"function",function:{name,description,parameters}}, run:async(args)=>string}. None in v1.
@@ -195,7 +197,7 @@ async function call(msgs,tools){
 const RELIG=/حكم|حلال|حرام|فتو|يجوز|شرعا|شرعاً|ينفع في الدين|halal|haram|fatwa/i;
 async function go(text){
   if(busy||!st.ok||!text.trim())return;busy=true;$("send").disabled=true;
-  document.getElementById("hero")?.remove();{const g=graw();g.n++;SV("grow",g)}addXP(text);if(FEY_ON.test(text)&&!st.fey){st.fey=true;SV("set",st);badge()}else if(st.fey&&FEY_OFF.test(text)){st.feyEnd=true;SV("set",st)}add("u",text);hist.push({role:"user",content:text});
+  document.getElementById("hero")?.remove();{const g=graw();g.n++;SV("grow",g)}addXP(text);actLog(text);corr(text);if(FEY_ON.test(text)&&!st.fey){st.fey=true;SV("set",st);badge()}else if(st.fey&&FEY_OFF.test(text)){st.feyEnd=true;SV("set",st)}add("u",text);hist.push({role:"user",content:text});
   let extra="";
   if(/^(دوّر|دور|ابحث|search)\b/i.test(text.trim())){const d=sys("بدوّر...");extra=await wiki(text.replace(/^(دوّر|دور|ابحث|search)\s*(على|عن|في)?/i,"").trim());d.remove();}
   if(/هاجم فكرتي|هاجم|اهدم فكرتي/.test(text))extra+="\n(وضع محامي الشيطان: هاجم فكرة آدم بقوة، دوّر على الثغرات والمخاطر والحاجات اللي ممكن تفشلها، من غير مجاملة، بس خلّيك بنّاء وخفيف دم، وآخر الرد اقترح إزاي يقوّيها.)";
@@ -211,7 +213,7 @@ async function go(text){
       for(const tc of m.tool_calls){
         let a={};try{a=JSON.parse(tc.function.arguments)}catch(e){}
         let res="تمام";
-        if(tc.function.name==="remember"&&a.fact){if(!facts.includes(a.fact)){facts.push(a.fact);facts=facts.slice(-25);SV("facts",facts)}res="تم الحفظ";add("s","🧠 حفظت: "+a.fact)}
+        if(tc.function.name==="remember"&&a.fact){if(!facts.includes(a.fact)){facts.push(a.fact);facts=facts.slice(-40);SV("facts",facts)}res="تم الحفظ";add("s","🧠 حفظت: "+a.fact)}
         else if(tc.function.name==="web_search"&&a.query){note.textContent="بدوّر...";res=await wiki(a.query);needSecond=true}
         else{const c=CONNECTORS.find(c=>c.schema.function.name===tc.function.name);if(c){res=await c.run(a);needSecond=true}}
         msgs.push({role:"tool",tool_call_id:tc.id,content:res});
@@ -250,6 +252,25 @@ function xpPanel(){panel("شجرة المهارات",b=>{const x=xpGet();
   SK.forEach(k=>{const v=x[k.k]||0,lv=1+Math.floor(v/10),cur=v%10;const r=document.createElement("div");r.className="sk";r.innerHTML='<div class="skh"><b></b><span></span></div><div class="bar"><i></i></div><div class="nodes"></div>';
     r.querySelector("b").textContent=k.n;r.querySelector("span").textContent="مستوى "+lv+" · "+v+" نقطة";r.querySelector("i").style.width=(cur*10)+"%";
     const nd=r.querySelector(".nodes");for(let j=1;j<=Math.min(lv,8);j++){const d=document.createElement("em");nd.appendChild(d)}b.appendChild(r)})})}
+
+const CORR=/^\s*(لا|لأ|لاء|غلط|مش كده|مش صح|مش ده|صحح|المفروض|الصح|قصدي|متعمل|ماتعمل|متقول|ماتقول|بلاش|ما ينفعش|ماينفعش|خليك|من هنا ورايح|دايما|دائما|ابدا|أبدا)(\s|[،,.!؟]|$)/;
+function corr(t){if(t.trim().length<14||!CORR.test(t))return;const r="قاعدة من آدم: "+t.trim().slice(0,220);if(facts.includes(r))return;facts.push(r);facts=facts.slice(-40);SV("facts",facts);add("s","📌 اتسجلت كقاعدة من كلامك (تقدر تعدّلها أو تمسحها من ذاكرة المساعد)")}
+function actLog(t){if(!t||t.length<8)return;const a=LS("act")||[];a.push({t:Date.now(),k:SK.filter(k=>k.r.test(t)).map(k=>k.k),s:t.slice(0,70)});SV("act",a.slice(-300))}
+function wkPanel(){panel("ملخص الأسبوع",b=>{
+  const now=Date.now(),W=7*864e5,a=(LS("act")||[]).filter(e=>now-e.t<=W),m=LS("mis")||{};
+  const p=(x,c)=>{const e=document.createElement("p");if(c)e.className=c;e.textContent=x;b.appendChild(e)};
+  p("ده ملخص من نشاطك الفعلي المسجّل على موبايلك بس، من غير أي إرسال. التسجيل بدأ من لما الميزة دي اتفعّلت، فمش هيبان قبل كده.","pnn");
+  const days=new Set(a.map(e=>new Date(e.t).toDateString()));
+  if(a.length<5||days.size<2){p("مفيش بيانات كفاية لسه: "+a.length+" رسالة في "+days.size+" يوم. استخدمني كام يوم كمان وارجع شوف الملخص.");return}
+  p("اشتغلت في "+days.size+" أيام من آخر 7، وبعت "+a.length+" رسالة.");
+  const names=Object.fromEntries(SK.map(k=>[k.k,k.n]));const c={},last={};a.forEach(e=>e.k.forEach(k=>{c[k]=(c[k]||0)+1;last[k]=Math.max(last[k]||0,e.t)}));
+  const top=Object.entries(c).sort((x,y)=>y[1]-x[1]);
+  if(top.length){p("اللي اشتغلت عليه أكتر: "+top.map(([k,v])=>names[k]+" ("+v+")").join("، "))}else p("مفيش رسايل اتصنفت على مهارة معينة.");
+  const quiet=top.filter(([k,v])=>v>=2&&now-last[k]>3*864e5).map(([k])=>names[k]);
+  if(quiet.length)p("بدأت وسكتّ عنهم من 3 أيام أو أكتر: "+quiet.join("، "));
+  p("المهام: السلسلة الحالية "+streakNow()+" يوم"+(m.done?"، وآخر مهمة خلّصتها يوم "+m.done:"")+".");
+  p("آخر حاجات كتبتها:","pnn");a.slice(-5).forEach(e=>p("• "+e.s))})}
+$("wbtn").onclick=()=>{$("dlg").close();wkPanel()};
 $("mbtn").onclick=()=>{$("dlg").close();memPanel()};$("xbtn").onclick=()=>{$("dlg").close();xpPanel()};$("cnt").onclick=xpPanel;
 
 $("setb").onclick=()=>{$("pers").value=st.persona||"";$("nmin").value=st.name||CFG.NAME;$("plain").checked=!!st.plain;$("mem").checked=!!st.mem;showFacts();$("dlg").showModal()};
