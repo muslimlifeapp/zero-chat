@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e9e9ec">
-<title>ZERO</title>
+<title>∅</title>
 <style>
 :root{color-scheme:light dark;--bg1:#e9e9ec;--glass:rgba(255,255,255,.38);--glass2:rgba(255,255,255,.55);--bd:rgba(255,255,255,.75);--bd2:rgba(0,0,0,.06);--tx:#1c1c1e;--mu:#76767d;--ac:#2c2c2e;--acx:#fff;--me:rgba(255,255,255,.55);--sh:0 10px 40px rgba(0,0,0,.10),0 1px 2px rgba(0,0,0,.05);--hi:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.25);--code:rgba(0,0,0,.055);--o1:#ffffff;--o2:#a2a2ab;--o3:#c9c9cf}
 @media(prefers-color-scheme:dark){:root{--bg1:#0b0b0d;--glass:rgba(60,60,66,.34);--glass2:rgba(70,70,78,.5);--bd:rgba(255,255,255,.14);--bd2:rgba(255,255,255,.05);--tx:#f5f5f7;--mu:#9b9ba3;--ac:#f5f5f7;--acx:#111;--me:rgba(255,255,255,.12);--sh:0 10px 40px rgba(0,0,0,.5);--hi:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.04);--code:rgba(255,255,255,.08);--o1:#3a3a40;--o2:#232327;--o3:#4a4a52}}
@@ -15,7 +15,7 @@ body::before{content:"";position:fixed;inset:0;overflow:hidden;z-index:-1;backgr
 #app{display:flex;flex-direction:column;height:100dvh;max-width:760px;margin:auto;position:relative}
 .glass{position:relative;background:linear-gradient(135deg,var(--glass2),var(--glass));-webkit-backdrop-filter:blur(40px) saturate(170%);backdrop-filter:blur(40px) saturate(170%);border:1px solid var(--bd);box-shadow:var(--sh),var(--hi)}
 header{position:absolute;top:10px;left:10px;right:10px;z-index:5;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px;border-radius:22px}
-header h1{flex:1;margin:0;font-size:17px;font-weight:650;letter-spacing:3px;direction:ltr;text-align:right}
+header h1{flex:1;margin:0;font-size:30px;line-height:1;font-weight:650;letter-spacing:3px;direction:ltr;text-align:right}
 #cnt{color:var(--mu);font-size:12px;direction:ltr}
 .ib{background:transparent;border:0;color:var(--tx);font-size:20px;width:34px;height:34px;border-radius:50%;cursor:pointer}
 .ib:active{background:var(--code)}
@@ -67,14 +67,14 @@ dialog #ok{background:var(--ac);color:var(--acx)}
 <dialog id="dlg">
 <p>الشخصية</p><select id="pers"><option value="">الصاحب الخفيف (الافتراضي)</option><option value="future">آدم بعد 10 سنين</option></select>
 <p>اسم المساعد</p><input type="text" id="nmin">
-<p><label><input type="checkbox" id="plain"> اكتب الاسم عادي (ZERO) لو الخط بيبوظ</label></p>
-<p style="font-size:12px;color:var(--mu)">خصوصية: محادثاتك بتتبعت لخدمة ذكاء اصطناعي تانية (مجهولة بس مش خاصة). متكتبش بيانات شخصية: اسم كامل، عنوان، مدرسة، أرقام، باسوردات.</p><p><label><input type="checkbox" id="mem"> ابعت الذاكرة المحفوظة (اللي زيرو فاكرها عنك) مع كل رسالة للخدمة الخارجية، عشان يفتكر. لو مقفول، الذاكرة تفضل على موبايلك بس ومش بتتبعت.</label></p><p><button id="mbtn">ذاكرة زيرو (شوف، عدّل، امسح)</button> <button id="xbtn">شجرة المهارات</button></p>
+<p><label><input type="checkbox" id="plain"> اكتب الاسم عادي (ZERO) لو الرمز مش ظاهر</label></p>
+<p style="font-size:12px;color:var(--mu)">خصوصية: محادثاتك بتتبعت لخدمة ذكاء اصطناعي تانية (مجهولة بس مش خاصة). متكتبش بيانات شخصية: اسم كامل، عنوان، مدرسة، أرقام، باسوردات.</p><p><label><input type="checkbox" id="mem"> ابعت الذاكرة المحفوظة (اللي المساعد فاكرها عنك) مع كل رسالة للخدمة الخارجية، عشان يفتكر. لو مقفول، الذاكرة تفضل على موبايلك بس ومش بتتبعت.</label></p><p><button id="mbtn">ذاكرة المساعد (شوف، عدّل، امسح)</button> <button id="xbtn">شجرة المهارات</button></p>
 <p></p>
 <button id="clr">امسح المحادثة</button> <button id="clf">امسح الذاكرة</button> <button id="ok">تمام</button>
 </dialog>
 <script>
 // ===== CONFIG (edit here) =====
-const CFG={NAME:"ZĒR∅",PLAIN:"ZERO"};
+const CFG={NAME:"∅",PLAIN:"ZERO"};
 // ==============================
 const API="https://text.pollinations.ai/openai";
 const $=id=>document.getElementById(id);
@@ -85,7 +85,7 @@ const nameNow=()=>"\u2066"+(st.plain?CFG.PLAIN:(st.name||CFG.NAME))+"\u2069";
 function day(){const d=new Date().toISOString().slice(0,10);let u=LS("use")||{};if(u.d!==d)u={d,n:0};return u}
 function paintHead(){$("nm").textContent=nameNow();document.title=nameNow();{const g=growth();$("cnt").textContent="يوم "+g.d+" · مستوى "+g.lv+" · "+day().n+"/100"}}
 const PROFILE=`آدم: طالب بيبني حاجات بنفسه. متعرفش تفاصيل مشاريعه غير اللي يقولهالك في الشات أو اللي محفوظ في الذاكرة، ومتألفش.`;
-const MISSIONS=["صوّر فيديو قصير تعرض فيه ميزة واحدة من مشروعك.","اكتب 3 أفكار لفيديوهات جاية.","حسّن حاجة صغيرة في مشروع شغال عليه وقول إيه هي.","اتعلم أمر جديد في البرمجة 15 دقيقة واكتبه في سطرين.","راجع آخر فيديو نزّلته وحدد حاجة واحدة تتحسن.","اكتب هوك جديد لفيديو.","جرّب Zero في تلخيص درس من دراستك.","اقترح ميزة جديدة لمشروعك وارسمها بسطرين.","رتّب مشروع واحد من مشاريعك واكتب خطوته الجاية.","شوف قناة واحدة تشبه قناتك واكتب إيه اللي عجبك فيها.","اكتب فكرة قصة جديدة لفيديو.","اختبر حاجة بنيتها مع حد 10 دقايق واكتب ملاحظة واحدة.","اكتب وصف أحسن لفيديو من فيديوهاتك.","قرر موعد ثابت للشغل النهاردة والتزم بيه.","اتعلم اختصار أو أداة جديدة تسرّع شغلك.","اكتب سؤال لنفسك عن أكتر حاجة بتأجلها وجاوب عليه."];
+const MISSIONS=["صوّر فيديو قصير تعرض فيه ميزة واحدة من مشروعك.","اكتب 3 أفكار لفيديوهات جاية.","حسّن حاجة صغيرة في مشروع شغال عليه وقول إيه هي.","اتعلم أمر جديد في البرمجة 15 دقيقة واكتبه في سطرين.","راجع آخر فيديو نزّلته وحدد حاجة واحدة تتحسن.","اكتب هوك جديد لفيديو.","جرّب ∅ في تلخيص درس من دراستك.","اقترح ميزة جديدة لمشروعك وارسمها بسطرين.","رتّب مشروع واحد من مشاريعك واكتب خطوته الجاية.","شوف قناة واحدة تشبه قناتك واكتب إيه اللي عجبك فيها.","اكتب فكرة قصة جديدة لفيديو.","اختبر حاجة بنيتها مع حد 10 دقايق واكتب ملاحظة واحدة.","اكتب وصف أحسن لفيديو من فيديوهاتك.","قرر موعد ثابت للشغل النهاردة والتزم بيه.","اتعلم اختصار أو أداة جديدة تسرّع شغلك.","اكتب سؤال لنفسك عن أكتر حاجة بتأجلها وجاوب عليه."];
 function today(){return new Date().toISOString().slice(0,10)}
 function ms(){let m=LS("mis")||{streak:0,last:"",done:""};return m}
 function mission(){const d=Math.floor(Date.now()/864e5);return MISSIONS[d%MISSIONS.length]}
@@ -97,7 +97,7 @@ const FUT=`الشخصية دلوقتي: انت آدم نفسه بعد 10 سني�
 const FEY=`وضع فاينمان شغال: انت طفل فضولي عمره 8 سنين وآدم هيشرحلك درس أو فكرة من دراسته . اسأل سؤال ساذج واحد بس في كل رد، من غير ما تديله الإجابة ولا تصحح بنفسك، لحد ما الثغرات في فهمه تظهر. خليك لطيف وفضولي. لما يقول "قيمني" أو "خلاص" أو "كفاية": طلّع تقييم لفهمه من 10، نقط القوة، والثغرات اللي ظهرت بلطف. في الدين متقولش حكم من عندك، ولو مش متأكد من حاجة قول "مش متأكد".`;
 const FEY_ON=/وضع فاينمان|فاينمان|هشرحلك|خليني اشرحلك|^\s*اشرحلي\s*$/;const FEY_OFF=/قيمني|قيّمني|خلاص|كفاية|وقف الوضع/;
 function badge(){const p=document.getElementById("pp");if(!p)return;const t=st.fey?"وضع فاينمان":(st.persona==="future"?"آدم بعد 10 سنين":"");p.textContent=t;p.style.display=t?"":"none"}
-const GREET=["أهلاً يا آدم 👋 زيرو جاهز. إيه اللي هنبنيه النهاردة؟","صباح الفل. قولي فكرة في دماغك وأنا أبدأ معاك.","يلا نشتغل. مهمة النهاردة فوق، ولو عندك حاجة تانية قولي.","وحشتني يا هندسة 😄 عايز نكتب كود ولا نذاكر ولا نفكر في فكرة؟","جاهز. اطلب كود أو تطبيق أو لعبة أو صورة، وأنا معاك."];
+const GREET=["أهلاً يا آدم 👋 ∅ جاهز. إيه اللي هنبنيه النهاردة؟","صباح الفل. قولي فكرة في دماغك وأنا أبدأ معاك.","يلا نشتغل. مهمة النهاردة فوق، ولو عندك حاجة تانية قولي.","وحشتني يا هندسة 😄 عايز نكتب كود ولا نذاكر ولا نفكر في فكرة؟","جاهز. اطلب كود أو تطبيق أو لعبة أو صورة، وأنا معاك."];
 async function opener(){
   if(busy||st.open===today())return;
   st.open=today();SV("set",st);document.getElementById("hero")?.remove();
@@ -112,7 +112,7 @@ function consent(){
 function start(){if(!st.ok)consent();else opener()}
 function graw(){let g=LS("grow");if(!g||!g.t0){g={t0:Date.now(),n:(g&&g.n)||0};SV("grow",g)}return g}
 function growth(){const g=graw();const d=Math.floor((Date.now()-g.t0)/864e5)+1;return{d,n:g.n,lv:1+Math.floor(g.n/25)}}
-const SYS=()=>{const g=growth();return `انت ${nameNow()} (بيتنطق "زيرو")، صاحب آدم ومساعده الذكي الشخصي، منتج بتاعه هو، وبتكبر معاه. النهاردة هو اليوم ${g.d} ليكم مع بعض، وعدد رسايله ${g.n}.
+const SYS=()=>{const g=growth();return `انت ${nameNow()}، صاحب آدم ومساعده الذكي الشخصي، منتج بتاعه هو، وبتكبر معاه. النهاردة هو اليوم ${g.d} ليكم مع بعض، وعدد رسايله ${g.n}.
 ${st.persona==="future"?FUT+"\nمع كده كمّل بالمصري العامية.":"الشخصية: مصري عامية زي صاحب قريب وشريك شغل، خفيف الدم."} كل ما الأيام والرسايل تزيد، افتكر كلامه القديم بشكل طبيعي وهزارك يبقى أقرب لهزاره. الهزار يقف تماماً لما الموضوع ديني أو جد. بتتكلم إنجليزي لو هو كلمك بيه.
 ${PROFILE}
 طريقة الشغل: فكّر قبل ما ترد. لو الطلب غامض اسأل سؤال واحد قصير بدل ما تخمّن. الردود مختصرة ومنظمة (عناوين ونقط لما يفيد)، من غير رغي ولا مقدمات. شغلك: محادثة، تلخيص، سكريبتات فيديو قصيرة (عنوان، هوك قوي في أول ثانيتين، نقط مرتبة، خاتمة)، شرح تقني ودراسة.
@@ -241,7 +241,7 @@ const SK=[{k:"code",n:"البرمجة",r:/كود|برمج|تطبيق|لعبة|ap
 function xpGet(){let x=LS("xp");if(!x){x={};SK.forEach(k=>x[k.k]=0);x.bf=1;(hist||[]).filter(m=>m.role==="user").forEach(m=>SK.forEach(k=>{if(m.content&&m.content.length>=12&&k.r.test(m.content))x[k.k]++}));SV("xp",x)}return x}
 function addXP(t){if(!t||t.length<12)return;const x=xpGet();let ch=false;SK.forEach(k=>{if(k.r.test(t)){x[k.k]++;ch=true}});if(ch)SV("xp",x)}
 function panel(title,fill){const o=document.createElement("div");o.className="pn";o.innerHTML='<div class="pnh"><b></b><button>إغلاق</button></div><div class="pnb"></div>';o.querySelector("b").textContent=title;o.querySelector("button").onclick=()=>o.remove();fill(o.querySelector(".pnb"));document.body.appendChild(o)}
-function memPanel(){panel("ذاكرة زيرو",b=>{
+function memPanel(){panel("ذاكرة "+nameNow(),b=>{
   const draw=()=>{b.innerHTML="";const n=document.createElement("p");n.className="pnn";n.textContent=st.mem?"الذاكرة دي بتتبعت مع كل رسالة للخدمة الخارجية (مفعّلة من الإعدادات).":"الذاكرة دي على موبايلك بس. مش بتتبعت لحد (مقفولة من الإعدادات). لو فعّلتها هتتبعت بالظبط القائمة دي.";b.appendChild(n);
     if(!facts.length){const e=document.createElement("p");e.textContent="لسه مفيش حاجة محفوظة.";b.appendChild(e)}
     facts.forEach((f,i)=>{const r=document.createElement("div");r.className="mr";const t=document.createElement("textarea");t.value=f;t.rows=2;t.onchange=()=>{const v=t.value.trim();if(v){facts[i]=v}else facts.splice(i,1);SV("facts",facts);draw()};const d=document.createElement("button");d.textContent="امسح";d.onclick=()=>{facts.splice(i,1);SV("facts",facts);draw()};r.appendChild(t);r.appendChild(d);b.appendChild(r)})};draw()})}
