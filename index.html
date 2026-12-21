@@ -151,6 +151,7 @@ header .ib{font-size:17px;color:var(--mu);width:30px;height:30px;display:grid;pl
 <p>الشخصية</p><select id="pers"><option value="">الصاحب الخفيف (الافتراضي)</option><option value="future">آدم بعد 10 سنين</option></select>
 <p>اسم المساعد</p><input type="text" id="nmin">
 <p><label><input type="checkbox" id="plain"> اكتب الاسم عادي (ZERO) لو الرمز مش ظاهر</label></p>
+<p><label><input type="checkbox" id="vox"> الصوت: يقرا الرد بس لما تدوس 🔊. لو قفلته مفيش نطق خالص والزرار بيختفي.</label></p>
 <p style="font-size:12px;color:var(--mu)">خصوصية: محادثاتك بتتبعت لخدمة ذكاء اصطناعي تانية (مجهولة بس مش خاصة). متكتبش بيانات شخصية: اسم كامل، عنوان، مدرسة، أرقام، باسوردات.</p><p><label><input type="checkbox" id="mem"> ابعت الذاكرة المحفوظة (اللي المساعد فاكرها عنك) مع كل رسالة للخدمة الخارجية، عشان يفتكر. لو مقفول، الذاكرة تفضل على موبايلك بس ومش بتتبعت.</label></p><p><button id="mbtn">ذاكرة المساعد (شوف، عدّل، امسح)</button> <button id="xbtn">شجرة المهارات</button> <button id="wbtn">ملخص الأسبوع</button></p>
 <p></p>
 <button id="clr">امسح المحادثة</button> <button id="clf">امسح الذاكرة</button> <button id="ok">تمام</button>
@@ -501,8 +502,8 @@ function wkPanel(){panel("ملخص الأسبوع",b=>{
 $("wbtn").onclick=()=>{$("dlg").close();wkPanel()};
 $("mbtn").onclick=()=>{$("dlg").close();memPanel()};$("xbtn").onclick=()=>{$("dlg").close();xpPanel()};$("cnt").onclick=xpPanel;
 
-$("setb").onclick=()=>{$("pers").value=st.persona||"";$("nmin").value=st.name||CFG.NAME;$("plain").checked=!!st.plain;$("mem").checked=!!st.mem;showFacts();$("dlg").showModal()};
-$("ok").onclick=()=>{st.persona=$("pers").value||undefined;const nv=$("nmin").value.trim();st.name=(nv&&nv!==CFG.NAME)?nv:undefined;st.plain=$("plain").checked;st.mem=$("mem").checked;SV("set",st);$("dlg").close();render();badge()};
+$("setb").onclick=()=>{$("pers").value=st.persona||"";$("nmin").value=st.name||CFG.NAME;$("plain").checked=!!st.plain;$("mem").checked=!!st.mem;$("vox").checked=st.vox!==false;showFacts();$("dlg").showModal()};
+$("ok").onclick=()=>{st.persona=$("pers").value||undefined;const nv=$("nmin").value.trim();st.name=(nv&&nv!==CFG.NAME)?nv:undefined;st.plain=$("plain").checked;st.mem=$("mem").checked;st.vox=$("vox").checked;if(!st.vox)stopSpeak();SV("set",st);$("dlg").close();render();badge()};
 $("clr").onclick=()=>{hist=[];SV("hist",hist);$("dlg").close();render()};
 $("clf").onclick=()=>{facts=[];SV("facts",facts);showFacts()};
 if(new URLSearchParams(location.search).get("plain")==="1"){st.plain=true}
@@ -577,6 +578,7 @@ function pickVoice(){
 if(window.speechSynthesis){try{speechSynthesis.onvoiceschanged=()=>{arVoice=null;pickVoice()}}catch(e){};setTimeout(pickVoice,300)}
 function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}if(speakingBtn){speakingBtn.classList.remove("on");speakingBtn.textContent="🔊";speakingBtn=null}}
 function speak(txt,btn){
+  if(st.vox===false)return;
   if(!window.speechSynthesis){sys("المتصفح ده مش بيدعم النطق.");return}
   if(btn&&speakingBtn===btn){stopSpeak();return}
   stopSpeak();
@@ -590,7 +592,7 @@ function speak(txt,btn){
   speechSynthesis.speak(u);
 }
 function spkBtn(txt){const b=document.createElement("button");b.className="spk";b.type="button";b.textContent="🔊";b.title="اسمع الرد";b.onclick=e=>{e.stopPropagation();speak(txt,b)};return b}
-function attachSpk(el,txt){try{const last=el.lastElementChild;const host=(last&&(last.tagName==="P"||last.tagName==="LI"))?last:el;host.appendChild(spkBtn(txt))}catch(e){}}
+function attachSpk(el,txt){if(st.vox===false)return;try{const last=el.lastElementChild;const host=(last&&(last.tagName==="P"||last.tagName==="LI"))?last:el;host.appendChild(spkBtn(txt))}catch(e){}}
 function micErr(code){
   const m={"not-allowed":"محتاج إذن الميكروفون. اسمح بيه من إعدادات المتصفح وجرب تاني.",
     "service-not-allowed":"المتصفح رافض خدمة الصوت في الصفحة دي.",
