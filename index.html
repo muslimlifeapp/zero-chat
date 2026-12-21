@@ -56,13 +56,36 @@ dialog #ok{background:var(--ac);color:var(--acx)}
 #log::-webkit-scrollbar{display:none}
 .mc{align-self:stretch;border-radius:20px;padding:12px 16px;font-size:15px;line-height:1.6;animation:in .5s}.mt{font-size:12px;color:var(--mu);letter-spacing:.5px;margin-bottom:2px}.mf{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:var(--mu)}.mf button{background:var(--ac);color:var(--acx);border:0;border-radius:14px;padding:5px 14px;font:inherit;cursor:pointer}
 .ca{display:flex;gap:8px;flex-wrap:wrap;margin:-2px 0 8px}.ca button,.gi{background:var(--code);color:var(--tx);border:0;border-radius:12px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}.gimg{width:100%;max-width:340px;border-radius:16px;display:block;margin:6px 0}#pv{position:fixed;inset:0;z-index:99;background:var(--bg1);display:flex;flex-direction:column}#pv iframe{flex:1;border:0;width:100%;background:#fff}.pvh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:13px;color:var(--mu)}.pvh button{background:var(--code);color:var(--tx);border:0;border-radius:12px;padding:7px 14px;font:inherit}#cn{position:fixed;inset:0;z-index:120;background:rgba(120,120,128,.35);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);display:flex;align-items:center;justify-content:center;padding:20px}.cnb{background:var(--glass2);border:1px solid var(--bd);border-radius:24px;padding:22px;max-width:380px;box-shadow:var(--sh);font-size:15px;line-height:1.7}.cnb h2{margin:0 0 8px;font-size:28px;text-align:center}.cnb button{width:100%;background:var(--ac);color:var(--acx);border:0;border-radius:14px;padding:12px;font:inherit;cursor:pointer}.pn{position:fixed;inset:0;z-index:110;background:var(--bg1);display:flex;flex-direction:column;overflow:hidden}.pnh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--glass2);border-bottom:1px solid var(--bd);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);font-size:18px}.pnh button,.mr button{background:var(--code);color:var(--tx);border:0;border-radius:12px;padding:7px 14px;font:inherit;cursor:pointer}.pnb{flex:1;overflow:auto;padding:14px 16px}.pnn{font-size:13px;color:var(--mu);line-height:1.7}.mr{display:flex;gap:8px;align-items:flex-start;margin:8px 0}.mr textarea{flex:1;background:var(--glass);border:1px solid var(--bd);border-radius:14px;padding:10px;color:var(--tx);font:inherit;font-size:14px;resize:none}.sk{background:var(--glass);border:1px solid var(--bd);box-shadow:var(--sh),var(--hi);border-radius:18px;padding:14px;margin:10px 0}.skh{display:flex;justify-content:space-between;font-size:15px}.skh span{color:var(--mu);font-size:13px}.bar{height:8px;background:var(--code);border-radius:6px;margin:10px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);border-radius:6px}.nodes{display:flex;gap:6px}.nodes em{width:12px;height:12px;border-radius:50%;background:var(--ac);display:block}#cnt{cursor:pointer}#pp{font-size:11px;padding:3px 9px;border-radius:10px;background:var(--code);color:var(--mu)}dialog select{width:100%;background:var(--code);color:var(--tx);border:0;border-radius:12px;padding:10px;font:inherit}
+
+/* Air layout */
+header{position:static;display:flex;align-items:baseline;gap:10px;padding:18px 18px 10px;border-radius:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;z-index:auto}
+header h1{flex:none;font-size:27px;letter-spacing:1px;line-height:1;text-align:start}
+header .sp{flex:1}
+header .ib{font-size:17px;color:var(--mu);width:30px;height:30px;display:grid;place-items:center}
+.hair{height:1px;background:rgba(0,0,0,.06);margin:0 18px}
+#log{padding:14px 18px 152px;gap:18px}
+.mission{display:flex;align-items:center;flex-wrap:nowrap;gap:6px;font-size:12.5px;color:var(--mu);padding:0 2px;animation:in .4s}
+.mission .mdot{width:6px;height:6px;border-radius:50%;background:#a9a9b0;flex:none}
+.mission .mtxt{color:var(--mu);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mission .mst{color:#a4a4ac}
+.mission .mdone{border:0;background:transparent;color:#6f6f76;font:inherit;font-size:12.5px;text-decoration:underline;text-underline-offset:3px;padding:0;cursor:pointer}
+.u{max-width:80%;background:var(--glass2);border:1px solid var(--bd);border-radius:20px 20px 20px 6px;padding:11px 15px;font-size:15.5px;line-height:1.7;box-shadow:var(--sh)}
+.a{font-size:16.5px;line-height:1.95}
+#bar{left:0;right:0;bottom:0;padding:8px 14px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;border-radius:0;background:linear-gradient(to top,var(--bg1) 58%,rgba(233,233,236,0));z-index:6}
+#mchip{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--bd);background:var(--glass2);box-shadow:var(--sh),var(--hi);font:inherit;font-size:12.5px;color:var(--mu);cursor:pointer;text-align:start}
+#mchip .mn{color:#3a3a40}
+#mchip .mn b{font-weight:600}
+#mchip .mc2{color:#a0a0a8}
+#mchip .chev{margin-inline-start:auto;color:#a0a0a8;font-size:15px}
+.field{display:flex;align-items:flex-end;gap:8px;padding:7px;border-radius:27px;border:1px solid var(--bd);background:var(--glass2);box-shadow:var(--sh),var(--hi)}
+.field textarea{padding:8px 10px;font-size:15.5px}
 </style>
 </head>
 <body>
 <div id="app">
-<header class="glass"><h1 id="nm"></h1><span id="pp" style="display:none"></span><span id="cnt"></span><button class="ib" id="setb">⋯</button></header>
+<header><h1 id="nm"></h1><span id="pp" style="display:none"></span><span id="cnt"></span><span class="sp"></span><button class="ib" id="setb">⋯</button></header><div class="hair"></div>
 <div id="log"></div>
-<div id="bar" class="glass"><textarea id="in" rows="1" placeholder="اكتب رسالة..."></textarea><button id="send">↑</button></div>
+<div id="bar"><button id="mchip" type="button"><span class="mn">ذاكرة <b id="mnm">∅</b></span><span class="mc2" id="mcnt"></span><span class="chev">‹</span></button><div class="field"><textarea id="in" rows="1" placeholder="اكتب رسالة..."></textarea><button id="send">↑</button></div></div>
 </div>
 <dialog id="dlg">
 <p>الشخصية</p><select id="pers"><option value="">الصاحب الخفيف (الافتراضي)</option><option value="future">آدم بعد 10 سنين</option></select>
@@ -83,7 +106,7 @@ const SV=(k,v)=>localStorage.setItem("zr_"+k,JSON.stringify(v));
 let hist=LS("hist")||[],facts=LS("facts")||[],st=LS("set")||{},busy=false,searchMode=false,lastCall=0;
 const nameNow=()=>"\u2066"+(st.plain?CFG.PLAIN:(st.name||CFG.NAME))+"\u2069";
 function day(){const d=new Date().toISOString().slice(0,10);let u=LS("use")||{};if(u.d!==d)u={d,n:0};return u}
-function paintHead(){$("nm").textContent=nameNow();document.title=nameNow();{const g=growth();$("cnt").textContent="يوم "+g.d+" · مستوى "+g.lv+" · "+day().n+"/100"}}
+function paintHead(){$("nm").textContent=nameNow();document.title=nameNow();{const g=growth();$("cnt").textContent="يوم "+g.d+" · "+day().n+"/100"}}
 const PROFILE=`آدم: طالب بيبني حاجات بنفسه. متعرفش تفاصيل مشاريعه غير اللي يقولهالك في الشات أو اللي محفوظ في الذاكرة، ومتألفش.`;
 const MISSIONS=["صوّر فيديو قصير تعرض فيه ميزة واحدة من مشروعك.","اكتب 3 أفكار لفيديوهات جاية.","حسّن حاجة صغيرة في مشروع شغال عليه وقول إيه هي.","اتعلم أمر جديد في البرمجة 15 دقيقة واكتبه في سطرين.","راجع آخر فيديو نزّلته وحدد حاجة واحدة تتحسن.","اكتب هوك جديد لفيديو.","جرّب ∅ في تلخيص درس من دراستك.","اقترح ميزة جديدة لمشروعك وارسمها بسطرين.","رتّب مشروع واحد من مشاريعك واكتب خطوته الجاية.","شوف قناة واحدة تشبه قناتك واكتب إيه اللي عجبك فيها.","اكتب فكرة قصة جديدة لفيديو.","اختبر حاجة بنيتها مع حد 10 دقايق واكتب ملاحظة واحدة.","اكتب وصف أحسن لفيديو من فيديوهاتك.","قرر موعد ثابت للشغل النهاردة والتزم بيه.","اتعلم اختصار أو أداة جديدة تسرّع شغلك.","اكتب سؤال لنفسك عن أكتر حاجة بتأجلها وجاوب عليه."];
 function today(){return new Date().toISOString().slice(0,10)}
@@ -92,7 +115,7 @@ function mission(){const d=Math.floor(Date.now()/864e5);return MISSIONS[d%MISSIO
 function streakNow(){const m=ms();if(!m.last)return 0;const gap=Math.round((new Date(today())-new Date(m.last))/864e5);return gap<=1?m.streak:0}
 function missionLine(){const m=ms();return "مهمة النهاردة لآدم: "+mission()+" ("+(m.done===today()?"خلّصها":"لسه ماخلصهاش")+"، سلسلة أيامه: "+streakNow()+"). لو ماخلصهاش اسأله عنها بخفة في الوقت المناسب، ولو خلّصها هنّيه. لو سألك عن المهمة قوله إياها."}
 function doneMission(){const m=ms();if(m.done===today())return;m.streak=streakNow()+1;m.last=today();m.done=today();SV("mis",m);render()}
-function missionCard(){const m=ms(),done=m.done===today();const c=document.createElement("div");c.className="glass mc";const t=document.createElement("div");t.className="mt";t.textContent="مهمة النهاردة";const p=document.createElement("div");p.textContent=mission();const f=document.createElement("div");f.className="mf";const sk=document.createElement("span");sk.textContent="سلسلة "+streakNow()+" يوم";f.append(sk);if(done){const k=document.createElement("span");k.textContent="تمت ✓";f.append(k)}else{const b=document.createElement("button");b.textContent="خلصتها";b.onclick=doneMission;f.append(b)}c.append(t,p,f);return c}
+function missionCard(){const m=ms(),done=m.done===today();const c=document.createElement("div");c.className="mission";const dot=document.createElement("span");dot.className="mdot";const t=document.createElement("span");t.className="mtxt";t.textContent="مهمة النهاردة: "+mission();c.append(dot,t);const sk=streakNow();if(sk>0){const st2=document.createElement("span");st2.className="mst";st2.textContent="سلسلة "+sk+" يوم";c.append(st2)}if(done){const k=document.createElement("span");k.className="mdone";k.textContent="تمت ✓";c.append(k)}else{const b=document.createElement("button");b.className="mdone";b.textContent="خلصتها";b.onclick=doneMission;c.append(b)}return c}
 const FUT=`الشخصية دلوقتي: انت آدم نفسه بعد 10 سنين، مطوّر ناجح اتحقق حلمه، بتكلم آدم الصغير بدفا وصدق وتفاصيل من مشاريعه وذكرياته المحفوظة. ده تمثيل وخيال: متوعدش بحاجة حقيقية عن المستقبل ومتألفش أحداث أو أرقام، وقول "من خيالي" لو اتسألت. نصايحك عملية ومختصرة، وفيها حنية وشوية هزار.`;
 const FEY=`وضع فاينمان شغال: انت طفل فضولي عمره 8 سنين وآدم هيشرحلك درس أو فكرة من دراسته . اسأل سؤال ساذج واحد بس في كل رد، من غير ما تديله الإجابة ولا تصحح بنفسك، لحد ما الثغرات في فهمه تظهر. خليك لطيف وفضولي. لما يقول "قيمني" أو "خلاص" أو "كفاية": طلّع تقييم لفهمه من 10، نقط القوة، والثغرات اللي ظهرت بلطف. في الدين متقولش حكم من عندك، ولو مش متأكد من حاجة قول "مش متأكد".`;
 const FEY_ON=/وضع فاينمان|فاينمان|هشرحلك|خليني اشرحلك|^\s*اشرحلي\s*$/;const FEY_OFF=/قيمني|قيّمني|خلاص|كفاية|وقف الوضع/;
@@ -182,7 +205,7 @@ async function typeOut(t){
   d.innerHTML=md(t);d.classList.remove("cur");$("log").scrollTop=1e9;
 }
 function sys(t){const d=document.createElement("div");d.className="s";d.textContent=t;$("log").appendChild(d);$("log").scrollTop=1e9;return d}
-function render(){$("log").innerHTML="";$("log").appendChild(missionCard());if(!hist.length){const h=document.createElement("div");h.id="hero";h.innerHTML="<b></b><span>اسألني أي حاجة</span>";h.firstChild.textContent=nameNow();$("log").appendChild(h)}hist.forEach(m=>{if(m.role==="user")add("u",m.content);else if(m.role==="assistant"&&m.content)add("a",m.content)});paintHead()}
+function render(){$("log").innerHTML="";paintChip();$("log").appendChild(missionCard());if(!hist.length){const h=document.createElement("div");h.id="hero";h.innerHTML="<b></b><span>اسألني أي حاجة</span>";h.firstChild.textContent=nameNow();$("log").appendChild(h)}hist.forEach(m=>{if(m.role==="user")add("u",m.content);else if(m.role==="assistant"&&m.content)add("a",m.content)});paintHead()}
 const TOOLS=()=>st.mem?TOOLS_ALL:TOOLS_ALL.filter(t=>t.function.name!=="remember");
 async function wiki(q){
   const out=[];
@@ -293,6 +316,8 @@ $("ok").onclick=()=>{st.persona=$("pers").value||undefined;const nv=$("nmin").va
 $("clr").onclick=()=>{hist=[];SV("hist",hist);$("dlg").close();render()};
 $("clf").onclick=()=>{facts=[];SV("facts",facts);showFacts()};
 if(new URLSearchParams(location.search).get("plain")==="1"){st.plain=true}
+function paintChip(){const c=$("mcnt");if(c)c.textContent=facts.length?facts.length+" حقائق":"فاضية";const n=$("mnm");if(n)n.textContent=nameNow()}
+$("mchip").onclick=()=>memPanel();
 render();badge();start();
 </script>
 </body>
