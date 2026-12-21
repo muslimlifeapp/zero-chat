@@ -87,13 +87,20 @@ header .ib{font-size:17px;color:var(--mu);width:30px;height:30px;display:grid;pl
 .spk.on{color:var(--tx);background:rgba(0,0,0,.1)}
 #mchip{align-self:stretch;width:100%}
 .field textarea{min-width:0}
+
+#att{width:38px;height:38px;flex:none;border:0;border-radius:50%;background:var(--code);color:var(--tx);font-size:14px;cursor:pointer;display:grid;place-items:center}
+#att.busy{opacity:.5}
+.docchip{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--bd);background:var(--glass2);font-size:11.5px;color:var(--mu)}
+.docchip b{font-weight:600;color:#3a3a40;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.docchip button{margin-inline-start:auto;border:0;background:transparent;color:var(--mu);font:inherit;cursor:pointer;padding:0 4px}
+.brain{font-size:10.5px;color:#a0a0a8;margin-top:4px;direction:rtl}
 </style>
 </head>
 <body>
 <div id="app">
 <header><h1 id="nm"></h1><span id="pp" style="display:none"></span><span id="cnt"></span><span class="sp"></span><button class="ib" id="setb">⋯</button></header><div class="hair"></div>
 <div id="log"></div>
-<div id="bar"><button id="mchip" type="button"><span class="mn">ذاكرة <b id="mnm">∅</b></span><span class="mc2" id="mcnt"></span><span class="chev">‹</span></button><div class="field"><textarea id="in" rows="1" ></textarea><button id="mic" type="button" aria-label="اتكلم" title="اتكلم">🎙</button><button id="send">↑</button></div></div>
+<div id="bar"><button id="mchip" type="button"><span class="mn">ذاكرة <b id="mnm">∅</b></span><span class="mc2" id="mcnt"></span><span class="chev">‹</span></button><div class="field"><textarea id="in" rows="1" ></textarea><button id="mic" type="button" aria-label="اتكلم" title="اتكلم">🎙</button><button id="att" type="button" aria-label="ارفع PDF" title="ارفع PDF">📎</button><input id="pdf" type="file" accept="application/pdf" hidden><button id="send">↑</button></div></div>
 </div>
 <dialog id="dlg">
 <p>الشخصية</p><select id="pers"><option value="">الصاحب الخفيف (الافتراضي)</option><option value="future">آدم بعد 10 سنين</option></select>
@@ -210,7 +217,7 @@ async function typeOut(t){
   const d=document.createElement("div");d.className="m a cur";$("log").appendChild(d);
   const step=Math.max(2,Math.ceil(t.length/260));
   for(let n=0;n<t.length;n+=step){d.innerHTML=md(t.slice(0,n));const lg=$("log");if(lg.scrollHeight-lg.scrollTop-lg.clientHeight<160)lg.scrollTop=1e9;await new Promise(r=>setTimeout(r,16))}
-  d.innerHTML=md(t);try{d.appendChild(spkBtn(t))}catch(e){}d.classList.remove("cur");$("log").scrollTop=1e9;
+  d.innerHTML=md(t);try{d.appendChild(spkBtn(t))}catch(e){}d.classList.remove("cur");$("log").scrollTop=1e9;return d
 }
 function sys(t){const d=document.createElement("div");d.className="s";d.textContent=t;$("log").appendChild(d);$("log").scrollTop=1e9;return d}
 function render(){$("log").innerHTML="";paintChip();$("log").appendChild(missionCard());if(!hist.length){const h=document.createElement("div");h.id="hero";h.innerHTML="<b></b><span>اسألني أي حاجة</span>";h.firstChild.textContent=nameNow();$("log").appendChild(h)}hist.forEach(m=>{if(m.role==="user")add("u",m.content);else if(m.role==="assistant"&&m.content)add("a",m.content)});paintHead()}
@@ -228,13 +235,35 @@ async function wiki(q){
   return out.length?out.join("\n").slice(0,2600):"مفيش نتايج.";
 }
 function trim(msgs,budget){let n=0,keep=[];for(let i=msgs.length-1;i>=0;i--){n+=(msgs[i].content||"").length+20;if(n>budget)break;keep.unshift(msgs[i])}while(keep.length&&keep[0].role!=="user")keep.shift();return keep}
+// ===== router: tune the request per task, fail over, and say what answered =====
+const MODELS=["openai-fast","openai","gpt-oss-20b"];
+let PLAN={model:MODELS[0],mode:"محادثة",temperature:0.7,max_tokens:1400};
+function planFor(t){
+  const code=/كود|برمج|تطبيق|لعبة|app\b|html|css|js\b|javascript|python|bug|apk|اندرويد|أندرويد|function|api\b|سكريبت برمج|موقع|ويب|canvas|svg|sql|godot|unity/i.test(t);
+  const write=/سكريبت|هوك|فيديو|محتوى|بوست|كابشن|ايميل|إيميل|رسالة|خطاب|مقال|وصف|برومبت|شعار|تصميم/i.test(t);
+  if(code)return{model:MODELS[0],mode:"كود",temperature:0.25,max_tokens:2600};
+  if(write)return{model:MODELS[0],mode:"كتابة",temperature:0.85,max_tokens:1800};
+  return{model:MODELS[0],mode:"محادثة",temperature:0.7,max_tokens:1400};
+}
+function nextModel(){
+  const i=MODELS.indexOf(PLAN.model);
+  if(i>=0&&i<MODELS.length-1){PLAN.model=MODELS[i+1];return true}
+  return false;
+}
+function brainLine(){
+  const d=document.createElement("div");d.className="brain";
+  d.textContent="عقل: "+PLAN.model+" · "+PLAN.mode;
+  d.title="الموديل اللي رد على الرسالة دي";
+  return d;
+}
 async function call(msgs,tools){
   for(let t=0;t<3;t++){
     const wait=45000-(Date.now()-lastCall);
     if(wait>0&&lastCall){const d=sys("");for(let s=Math.ceil(wait/1000);s>0;s--){d.textContent="استنى "+s+" ثانية (حد المجاني)...";await new Promise(r=>setTimeout(r,1000))}d.remove()}
     lastCall=Date.now();
-    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai",messages:msgs,tools,max_tokens:1500})});
+    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:PLAN.model,messages:msgs,tools,max_tokens:PLAN.max_tokens,temperature:PLAN.temperature})});
     if(r.status===402||r.status===429){const ra=parseInt(r.headers.get("Retry-After"))||45;if(t===2||ra>120)throw new Error("limit:"+ra);lastCall=Date.now()-45000+ra*1000;continue}
+    if(r.status===404||r.status>=500){if(nextModel()){t--;continue}throw new Error("http "+r.status)}
     if(!r.ok)throw new Error("http "+r.status);
     const u=day();u.n++;SV("use",u);paintHead();
     return (await r.json()).choices[0].message;
@@ -245,10 +274,11 @@ async function streamCall(msgs,tools,onDelta){
     const wait=45000-(Date.now()-lastCall);
     if(wait>0&&lastCall){const d=sys("");for(let s=Math.ceil(wait/1000);s>0;s--){d.textContent="استنى "+s+" ثانية (حد المجاني)...";await new Promise(r=>setTimeout(r,1000))}d.remove()}
     lastCall=Date.now();
-    const body={model:"openai",messages:msgs,max_tokens:1500,stream:true};
+    const body={model:PLAN.model,messages:msgs,max_tokens:PLAN.max_tokens,temperature:PLAN.temperature,stream:true};
     if(tools)body.tools=tools;
     const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
     if(r.status===402||r.status===429){const ra=parseInt(r.headers.get("Retry-After"))||45;if(t===2||ra>120)throw new Error("limit:"+ra);lastCall=Date.now()-45000+ra*1000;continue}
+    if(r.status===404||r.status>=500){if(nextModel()){t--;continue}throw new Error("http "+r.status)}
     if(!r.ok)throw new Error("http "+r.status);
     const u=day();u.n++;SV("use",u);paintHead();
     const ct=(r.headers.get("content-type")||"");
@@ -288,16 +318,31 @@ async function go(text){
   if(busy||!st.ok||!text.trim())return;busy=true;$("send").disabled=true;
   document.getElementById("hero")?.remove();{const g=graw();g.n++;SV("grow",g)}addXP(text);actLog(text);corr(text);if(FEY_ON.test(text)&&!st.fey){st.fey=true;SV("set",st);badge()}else if(st.fey&&FEY_OFF.test(text)){st.feyEnd=true;SV("set",st)}add("u",text);hist.push({role:"user",content:text});
   let extra="";
+  linkCtx=null;
+  const url=(text.match(/https?:\/\/[^\s<>"]+/)||[])[0];
+  if(url){
+    const d=sys("بفتح اللينك…");
+    try{
+      const raw=await readLink(url);
+      if(raw){const c=clip(raw);linkCtx={url,text:c.text,cut:c.cut};d.textContent="قريت اللينك · "+c.text.length+" حرف"+(c.cut?" (اقتطعت "+c.cut+" حرف)":"")}
+      else{d.textContent="مش قادر أفتح اللينك ده (الموقع رافض أو الخدمة واقعة). ابعت النص نفسه وأنا أجاوب."}
+    }catch(e){d.textContent="مش قادر أفتح اللينك: "+(e.message||e)}
+  }
   if(/^(دوّر|دور|ابحث|search)\b/i.test(text.trim())){const d=sys("بدوّر...");extra=await wiki(text.replace(/^(دوّر|دور|ابحث|search)\s*(على|عن|في)?/i,"").trim());d.remove();}
   if(/هاجم فكرتي|هاجم|اهدم فكرتي/.test(text))extra+="\n(وضع محامي الشيطان: هاجم فكرة آدم بقوة، دوّر على الثغرات والمخاطر والحاجات اللي ممكن تفشلها، من غير مجاملة، بس خلّيك بنّاء وخفيف دم، وآخر الرد اقترح إزاي يقوّيها.)";
   if(RELIG.test(text))extra+="\n(تذكير: السؤال ده ديني. متفتيش ومتألفش، قول مش متأكد وارجع لدار الإفتاء أو عالم.)";
-  const sysMsg=SYS()+(extra?"\nنتايج بحث/ملاحظات للسؤال الحالي:\n"+extra:"");
+  let ctx="";
+  if(linkCtx)ctx+="\n\nمحتوى اللينك ("+linkCtx.url+"):\n"+linkCtx.text;
+  if(docCtx)ctx+="\n\nمحتوى الملف ("+docCtx.name+"):\n"+docCtx.text;
+  if(ctx)extra+="\n(استخدم المحتوى ده في الإجابة، ولو السؤال مش عنه قول إنك قريته واسأله عايز إيه. متألفش حاجة مش موجودة فيه.)";
+  const sysMsg=SYS()+(extra?"\nنتايج بحث/ملاحظات للسؤال الحالي:\n"+extra:"")+ctx;
   const budget=Math.max(2500,12000-sysMsg.length);
   const th=trim(hist,budget*1.5).map((m,i,a)=>(m.role==="assistant"&&i<a.length-2&&m.content&&m.content.length>700)?{...m,content:m.content.slice(0,700)+" …[اتقصّ للاختصار]"}:m);const base=[{role:"system",content:sysMsg},...trim(th,budget)];
   const note=sys("");note.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
   try{
     let live=null;
     const onDelta=txt=>{if(note.parentElement)note.remove();if(!live){live=document.createElement("div");live.className="m a cur";$("log").appendChild(live)}live.innerHTML=md(txt);const lg=$("log");if(lg.scrollHeight-lg.scrollTop-lg.clientHeight<160)lg.scrollTop=1e9};
+    PLAN=planFor(text);
     let m=await streamCall(base,TOOLS(),onDelta);
     for(let i=0;i<2&&m.tool_calls&&m.tool_calls.length;i++){
       const msgs=base.slice();msgs.push(m);let needSecond=false;
@@ -315,7 +360,7 @@ async function go(text){
     }
     note.remove();
     const reply=(m.content||"").trim()||"تمام ✅";
-    if(st.feyEnd){st.fey=false;st.feyEnd=false;SV("set",st);badge()}hist.push({role:"assistant",content:reply});hist=hist.slice(-60);SV("hist",hist);if(live){live.innerHTML=md(reply);try{live.appendChild(spkBtn(reply))}catch(e){}live.classList.remove("cur");$("log").scrollTop=1e9}else await typeOut(reply);
+    if(st.feyEnd){st.fey=false;st.feyEnd=false;SV("set",st);badge()}hist.push({role:"assistant",content:reply});hist=hist.slice(-60);SV("hist",hist);docCtx=null;linkCtx=null;if(live){live.innerHTML=md(reply);try{live.appendChild(spkBtn(reply));live.appendChild(brainLine())}catch(e){}live.classList.remove("cur");$("log").scrollTop=1e9}else{const dd=await typeOut(reply);try{dd.appendChild(brainLine())}catch(e){}}
   }catch(e){
     note.remove();hist.pop();SV("hist",hist);
     const m=String(e.message||e);
@@ -369,6 +414,64 @@ $("ok").onclick=()=>{st.persona=$("pers").value||undefined;const nv=$("nmin").va
 $("clr").onclick=()=>{hist=[];SV("hist",hist);$("dlg").close();render()};
 $("clf").onclick=()=>{facts=[];SV("facts",facts);showFacts()};
 if(new URLSearchParams(location.search).get("plain")==="1"){st.plain=true}
+// ===== read a link or a PDF the user brings =====
+let docCtx=null,linkCtx=null;
+const DOC_BUDGET=7000;
+function clip(t){const x=String(t||"").replace(/\s+/g," ").trim();if(x.length<=DOC_BUDGET)return{text:x,cut:0};return{text:x.slice(0,DOC_BUDGET),cut:x.length-DOC_BUDGET}}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>rej(new Error("script "+src));document.head.appendChild(s)})}
+function stripHtml(t){return String(t||"").replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">")}
+async function readLink(u){
+  const tries=[
+    {name:"jina",url:"https://r.jina.ai/"+u,raw:false},
+    {name:"allorigins",url:"https://api.allorigins.win/raw?url="+encodeURIComponent(u),raw:true}
+  ];
+  for(const t of tries){
+    try{
+      const r=await fetch(t.url,{headers:{"Accept":"text/plain,*/*"}});
+      if(!r.ok)continue;
+      let txt=await r.text();
+      if(t.raw)txt=stripHtml(txt);
+      txt=String(txt||"").trim();
+      if(txt.length>250)return txt;
+    }catch(e){}
+  }
+  return null;
+}
+async function readPdf(file){
+  if(!window.pdfjsLib){await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js")}
+  if(!window.pdfjsLib)throw new Error("مكتبة PDF مش حملت");
+  try{pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"}catch(e){}
+  const buf=await file.arrayBuffer();
+  const pdf=await pdfjsLib.getDocument({data:buf}).promise;
+  const pages=Math.min(pdf.numPages,8);
+  let out="";
+  for(let i=1;i<=pages;i++){
+    const pg=await pdf.getPage(i);
+    const tc=await pg.getTextContent();
+    out+=tc.items.map(x=>x.str).join(" ")+"\n\n";
+    if(out.length>DOC_BUDGET*2)break;
+  }
+  return {text:out,pages:pdf.numPages,read:pages};
+}
+$("att").onclick=()=>$("pdf").click();
+$("pdf").onchange=async e=>{
+  const f=e.target.files&&e.target.files[0];
+  if(!f)return;
+  $("att").classList.add("busy");
+  const n=sys("بقرا الملف…");
+  try{
+    const r=await readPdf(f);
+    const c=clip(r.text);
+    if(!c.text||c.text.length<40)throw new Error("مفيش نص في الملف (يمكن صور ممسوحة)");
+    docCtx={name:f.name,text:c.text,cut:c.cut,pages:r.read,total:r.pages};
+    n.textContent="قريت "+f.name+" · "+r.read+" من "+r.total+" صفحة · "+c.text.length+" حرف"+(c.cut?" (اقتطعت "+c.cut+" حرف)":"");
+  }catch(err){
+    docCtx=null;
+    n.textContent="مش قادر أقرا الملف: "+(err.message||err)+". جرّب PDF فيه نص، أو الصق النص في الشات.";
+  }
+  $("att").classList.remove("busy");
+  e.target.value="";
+};
 // ===== voice: speak to type, and read replies out loud =====
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let rec=null,listening=false,arVoice=null,voiceNote=false,speakingBtn=null;
