@@ -54,6 +54,15 @@ dialog button{background:var(--code);color:var(--tx);border:0;border-radius:12px
 dialog #ok{background:var(--ac);color:var(--acx)}
 #facts{font-size:14px;max-height:30vh;overflow:auto;white-space:pre-wrap}
 #log::-webkit-scrollbar{display:none}
+.steps{align-self:flex-start;width:100%;max-width:100%;font-size:12.5px;color:var(--mu);animation:in .3s}
+.steps summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;padding:1px 0;color:var(--mu);font-size:12.5px}
+.steps summary::-webkit-details-marker{display:none}
+.steps summary::before{content:"\203A";display:inline-block;font-size:14px;line-height:1;transition:transform .2s}
+.steps[open] summary::before{transform:rotate(90deg)}
+.slist{margin:5px 0 0;display:flex;flex-direction:column;gap:4px;border-inline-start:1px solid rgba(0,0,0,.09);padding-inline-start:11px;font-size:12px;color:#8a8a92}
+.sline{display:flex;gap:7px;align-items:baseline}
+.sline::before{content:"\00B7";color:#b0b0b8;flex:none}
+@media(prefers-color-scheme:dark){.slist{border-inline-start-color:rgba(255,255,255,.14)}.sline{color:#9b9ba3}}
 .mc{align-self:stretch;border-radius:20px;padding:12px 16px;font-size:15px;line-height:1.6;animation:in .5s}.mt{font-size:12px;color:var(--mu);letter-spacing:.5px;margin-bottom:2px}.mf{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:var(--mu)}.mf button{background:var(--ac);color:var(--acx);border:0;border-radius:14px;padding:5px 14px;font:inherit;cursor:pointer}
 .ca{display:flex;gap:8px;flex-wrap:wrap;margin:-2px 0 8px}.ca button,.gi{background:var(--code);color:var(--tx);border:0;border-radius:12px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}.gimg{width:100%;max-width:340px;border-radius:16px;display:block;margin:6px 0}#pv{position:fixed;inset:0;z-index:99;background:var(--bg1);display:flex;flex-direction:column}#pv iframe{flex:1;border:0;width:100%;background:#fff}.pvh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:13px;color:var(--mu)}.pvh button{background:var(--code);color:var(--tx);border:0;border-radius:12px;padding:7px 14px;font:inherit}#cn{position:fixed;inset:0;z-index:120;background:rgba(120,120,128,.35);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);display:flex;align-items:center;justify-content:center;padding:20px}.cnb{background:var(--glass2);border:1px solid var(--bd);border-radius:24px;padding:22px;max-width:380px;box-shadow:var(--sh);font-size:15px;line-height:1.7}.cnb h2{margin:0 0 8px;font-size:28px;text-align:center}.cnb button{width:100%;background:var(--ac);color:var(--acx);border:0;border-radius:14px;padding:12px;font:inherit;cursor:pointer}.pn{position:fixed;inset:0;z-index:110;background:var(--bg1);display:flex;flex-direction:column;overflow:hidden}.pnh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--glass2);border-bottom:1px solid var(--bd);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);font-size:18px}.pnh button,.mr button{background:var(--code);color:var(--tx);border:0;border-radius:12px;padding:7px 14px;font:inherit;cursor:pointer}.pnb{flex:1;overflow:auto;padding:14px 16px}.pnn{font-size:13px;color:var(--mu);line-height:1.7}.mr{display:flex;gap:8px;align-items:flex-start;margin:8px 0}.mr textarea{flex:1;background:var(--glass);border:1px solid var(--bd);border-radius:14px;padding:10px;color:var(--tx);font:inherit;font-size:14px;resize:none}.sk{background:var(--glass);border:1px solid var(--bd);box-shadow:var(--sh),var(--hi);border-radius:18px;padding:14px;margin:10px 0}.skh{display:flex;justify-content:space-between;font-size:15px}.skh span{color:var(--mu);font-size:13px}.bar{height:8px;background:var(--code);border-radius:6px;margin:10px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);border-radius:6px}.nodes{display:flex;gap:6px}.nodes em{width:12px;height:12px;border-radius:50%;background:var(--ac);display:block}#cnt{cursor:pointer}#pp{font-size:11px;padding:3px 9px;border-radius:10px;background:var(--code);color:var(--mu)}dialog select{width:100%;background:var(--code);color:var(--tx);border:0;border-radius:12px;padding:10px;font:inherit}
 
@@ -291,6 +300,17 @@ function brainLine(){
   d.title="الموديل اللي رد على الرسالة دي";
   return d;
 }
+function mkSteps(){
+  const el=document.createElement("details");el.className="steps";el.open=true;
+  const sum=document.createElement("summary");sum.textContent="بشتغل…";el.appendChild(sum);
+  const list=document.createElement("div");list.className="slist";el.appendChild(list);
+  const t0=Date.now();let n=0;
+  return{
+    el,
+    add(txt){n++;const d=document.createElement("div");d.className="sline";d.textContent=txt;list.appendChild(d);const lg=$("log");if(lg.scrollHeight-lg.scrollTop-lg.clientHeight<160)lg.scrollTop=1e9;return d},
+    finish(txt){if(txt)this.add(txt);const s=Math.max(1,Math.round((Date.now()-t0)/1000));el.open=false;sum.textContent="خطوات · "+n+" · "+s+"ث";const lg=$("log");lg.scrollTop=1e9}
+  };
+}
 async function limitInfo(r){
   if(r.status===402||r.status===429)return{hit:true,ra:parseInt(r.headers.get("Retry-After"))||45};
   if(r.status>=500||r.status===400){
@@ -386,9 +406,10 @@ async function go(text){
   const budget=Math.max(2500,12000-sysMsg.length);
   const th=trim(hist,budget*1.5).map((m,i,a)=>(m.role==="assistant"&&i<a.length-2&&m.content&&m.content.length>700)?{...m,content:m.content.slice(0,700)+" …[اتقصّ للاختصار]"}:m);const base=[{role:"system",content:sysMsg},...trim(th,budget)];
   const note=sys("");note.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
+  const steps=mkSteps();$("log").appendChild(steps.el);steps.add("بقرأ السؤال");
   try{
     let live=null;
-    const onDelta=txt=>{if(note.parentElement)note.remove();if(!live){live=document.createElement("div");live.className="m a cur";$("log").appendChild(live)}live.innerHTML=md(txt);const lg=$("log");if(lg.scrollHeight-lg.scrollTop-lg.clientHeight<160)lg.scrollTop=1e9};
+    const onDelta=txt=>{if(note.parentElement)note.remove();if(!live){steps.add("بكتب الرد");live=document.createElement("div");live.className="m a cur";$("log").appendChild(live)}live.innerHTML=md(txt);const lg=$("log");if(lg.scrollHeight-lg.scrollTop-lg.clientHeight<160)lg.scrollTop=1e9};
     PLAN=planFor(text);
     let m=await streamCall(base,TOOLS(),onDelta);
     for(let i=0;i<2&&m.tool_calls&&m.tool_calls.length;i++){
@@ -396,8 +417,8 @@ async function go(text){
       for(const tc of m.tool_calls){
         let a={};try{a=JSON.parse(tc.function.arguments)}catch(e){}
         let res="تمام";
-        if(tc.function.name==="remember"&&a.fact){if(!facts.includes(a.fact)){facts.push(a.fact);facts=facts.slice(-40);SV("facts",facts)}res="تم الحفظ";add("s","🧠 حفظت: "+a.fact)}
-        else if(tc.function.name==="web_search"&&a.query){note.textContent="بدوّر...";res=await wiki(a.query);needSecond=true}
+        if(tc.function.name==="remember"&&a.fact){steps.add("بحفط في الذاكرة: "+a.fact.slice(0,40));if(!facts.includes(a.fact)){facts.push(a.fact);facts=facts.slice(-40);SV("facts",facts)}res="تم الحفظ";add("s","🧠 حفظت: "+a.fact)}
+        else if(tc.function.name==="web_search"&&a.query){note.textContent="بدوّر...";steps.add("بدوّر على نت: "+a.query);res=await wiki(a.query);needSecond=true}
         else{const c=CONNECTORS.find(c=>c.schema.function.name===tc.function.name);if(c){res=await c.run(a);needSecond=true}}
         msgs.push({role:"tool",tool_call_id:tc.id,content:res});
       }
@@ -405,11 +426,11 @@ async function go(text){
       note.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';if(live){live.remove();live=null}m=await streamCall(msgs,i===0?TOOLS():undefined,onDelta);
       base.splice(0,base.length,...msgs);
     }
-    note.remove();
+    note.remove();steps.finish();
     const reply=(m.content||"").trim()||"تمام ✅";
     if(st.feyEnd){st.fey=false;st.feyEnd=false;SV("set",st);badge()}hist.push({role:"assistant",content:reply});hist=hist.slice(-60);SV("hist",hist);docCtx=null;linkCtx=null;if(live){live.innerHTML=md(reply);attachSpk(live,reply);try{live.appendChild(brainLine())}catch(e){}live.classList.remove("cur");$("log").scrollTop=1e9}else{const dd=await typeOut(reply);try{dd.appendChild(brainLine())}catch(e){}}
   }catch(e){
-    note.remove();hist.pop();SV("hist",hist);
+    note.remove();hist.pop();SV("hist",hist);try{steps.finish("وقفت قبل ما أرد")}catch(e){}
     const msg=String(e&&e.message||e);
     if(msg.indexOf("limit")===0){
       const wait=parseInt(msg.split(":")[1])||45;
