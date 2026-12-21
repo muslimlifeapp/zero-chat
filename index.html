@@ -508,7 +508,7 @@ if(new URLSearchParams(location.search).get("plain")==="1"){st.plain=true}
 // ===== read a link or a PDF the user brings =====
 let docCtx=null,linkCtx=null;
 const DOC_BUDGET=7000;
-function clip(t){const x=String(t||"").replace(/\s+/g," ").trim();if(x.length<=DOC_BUDGET)return{text:x,cut:0};return{text:x.slice(0,DOC_BUDGET),cut:x.length-DOC_BUDGET}}
+function clip(t){const x=String(t||"").replace(/!\[[^\]]*\]\([^)]*\)/g," ").replace(/\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)/g," ").replace(/\s+/g," ").trim();if(x.length<=DOC_BUDGET)return{text:x,cut:0};return{text:x.slice(0,DOC_BUDGET),cut:x.length-DOC_BUDGET}}
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>rej(new Error("script "+src));document.head.appendChild(s)})}
 function stripHtml(t){return String(t||"").replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">")}
 async function readLink(u){
@@ -555,7 +555,7 @@ $("pdf").onchange=async e=>{
     const c=clip(r.text);
     if(!c.text||c.text.length<40)throw new Error("مفيش نص في الملف (يمكن صور ممسوحة)");
     docCtx={name:f.name,text:c.text,cut:c.cut,pages:r.read,total:r.pages};
-    n.textContent="قريت "+f.name+" · "+r.read+" من "+r.total+" صفحة · "+c.text.length+" حرف"+(c.cut?" (اقتطعت "+c.cut+" حرف)":"");
+    n.textContent="قريت "+f.name+" · "+r.read+" من "+r.pages+" صفحة · "+c.text.length+" حرف"+(c.cut?" (اقتطعت "+c.cut+" حرف)":"");
   }catch(err){
     docCtx=null;
     n.textContent="مش قادر أقرا الملف: "+(err.message||err)+". جرّب PDF فيه نص، أو الصق النص في الشات.";
