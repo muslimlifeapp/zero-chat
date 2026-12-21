@@ -291,15 +291,25 @@ function brainLine(){
   d.title="الموديل اللي رد على الرسالة دي";
   return d;
 }
+async function limitInfo(r){
+  if(r.status===402||r.status===429)return{hit:true,ra:parseInt(r.headers.get("Retry-After"))||45};
+  if(r.status>=500||r.status===400){
+    let b="";try{b=await r.clone().text()}catch(e){}
+    if(/at its limit|SERVICE_UNAVAILABLE|FREE_LIMIT|free tier|rate.?limit/i.test(b))return{hit:true,ra:parseInt(r.headers.get("Retry-After"))||15};
+  }
+  return{hit:false};
+}
 async function call(msgs,tools){
   for(let t=0;t<3;t++){
     const wait=45000-(Date.now()-lastCall);
     if(wait>0&&lastCall){const d=sys("");for(let s=Math.ceil(wait/1000);s>0;s--){d.textContent="استنى "+s+" ثانية (حد المجاني)...";await new Promise(r=>setTimeout(r,1000))}d.remove()}
     lastCall=Date.now();
     const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:PLAN.model,messages:msgs,tools,max_tokens:PLAN.max_tokens,temperature:PLAN.temperature})});
-    if(r.status===402||r.status===429){const ra=parseInt(r.headers.get("Retry-After"))||45;if(t===2||ra>120)throw new Error("limit:"+ra);lastCall=Date.now()-45000+ra*1000;continue}
-    if(r.status===404||r.status>=500){if(nextModel()){t--;continue}throw new Error("http "+r.status)}
-    if(!r.ok)throw new Error("http "+r.status);
+    const li=await limitInfo(r);
+    if(li.hit)throw new Error("limit:"+li.ra);
+    if(r.status===400||r.status===404){if(nextModel()){t--;continue}throw new Error("bad:"+r.status)}
+    if(r.status>=500){if(nextModel()){t--;continue}throw new Error("srv:"+r.status)}
+    if(!r.ok)throw new Error("srv:"+r.status);
     const u=day();u.n++;SV("use",u);paintHead();
     return (await r.json()).choices[0].message;
   }
@@ -312,9 +322,11 @@ async function streamCall(msgs,tools,onDelta){
     const body={model:PLAN.model,messages:msgs,max_tokens:PLAN.max_tokens,temperature:PLAN.temperature,stream:true};
     if(tools)body.tools=tools;
     const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
-    if(r.status===402||r.status===429){const ra=parseInt(r.headers.get("Retry-After"))||45;if(t===2||ra>120)throw new Error("limit:"+ra);lastCall=Date.now()-45000+ra*1000;continue}
-    if(r.status===404||r.status>=500){if(nextModel()){t--;continue}throw new Error("http "+r.status)}
-    if(!r.ok)throw new Error("http "+r.status);
+    const li=await limitInfo(r);
+    if(li.hit)throw new Error("limit:"+li.ra);
+    if(r.status===400||r.status===404){if(nextModel()){t--;continue}throw new Error("bad:"+r.status)}
+    if(r.status>=500){if(nextModel()){t--;continue}throw new Error("srv:"+r.status)}
+    if(!r.ok)throw new Error("srv:"+r.status);
     const u=day();u.n++;SV("use",u);paintHead();
     const ct=(r.headers.get("content-type")||"");
     if(!r.body||ct.indexOf("event-stream")<0){const j=await r.json();return j.choices[0].message}
@@ -403,14 +415,20 @@ async function go(text){
       const wait=parseInt(msg.split(":")[1])||45;
       const d=sys("");
       let left=Math.max(1,wait),fired=false;
+      const head=wait>=30?"الخدمة المجانية بتسمح برسالة كل ٤٥ ثانية — استنى ":"الخدمة المجانية مزنوقة دلوقتي — استنى ";
       const tick=()=>{
-        d.textContent="الخدمة المجانية بتسمح برسالة كل ٤٥ ثانية — استنى "+left+" ثانية";
+        d.textContent=head+left+" ثانية";
         if(left<=0){clearInterval(iv);d.remove();if(!fired){fired=true;go(text)}return}
         left--;
       };
       const iv=setInterval(tick,1000);tick();
+    }else if(msg.indexOf("srv")===0||msg.indexOf("bad")===0){
+      const d=sys("الخدمة مش بترد صح دلوقتي. مش مشكلة فيك.");
+      const b=document.createElement("button");b.className="gi";b.style.marginInlineStart="8px";b.textContent="جرب تاني";
+      b.onclick=()=>{d.remove();go(text)};
+      d.appendChild(b);
     }else{
-      const d=sys("النت فصل أو الخدمة مش بترد. مش مشكلة فيك.");
+      const d=sys("النت فصل. اتأكد من الاتصال وجرب تاني.");
       const b=document.createElement("button");b.className="gi";b.style.marginInlineStart="8px";b.textContent="جرب تاني";
       b.onclick=()=>{d.remove();go(text)};
       d.appendChild(b);
